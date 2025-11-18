@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aeris Global Transfers - Prémium Nemzetközi Személyszállítás</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Stílusok a Vizuális Koncepció alapján */
+
+        :root {
+            --alapszin: #0A1931; /* Sötétkék */
+            --akcentus-arany: #C89E30; /* Arany */
+            --akcentus-kek: #4A90E2; /* Égkék */
+            --semleges-feher: #F7F7F7; /* Törtfehér */
+            --semleges-szurke: #CCCCCC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--alapszin);
+            background-color: var(--semleges-feher);
+            line-height: 1.6;
+        }
+
+        /* Navigáció */
+        .header {
+            background-color: var(--alapszin);
+            color: var(--semleges-feher);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--akcentus-arany);
+        }
+
+        .nav a {
+            color: var(--semleges-feher);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: var(--akcentus-arany);
+        }
+
+        /* Fő szekció (Hero) */
+        .hero {
+            background: linear-gradient(rgba(10, 25, 49, 0.7), rgba(10, 25, 49, 0.7)), url('https://picsum.photos/1920/1080?random=1') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--semleges-feher);
+            padding: 0 5%;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* Foglalási mező - A legfontosabb CTA */
+        .booking-form {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 25px 35px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            gap: 15px;
+            width: 80%;
+            max-width: 1000px;
+            margin-top: 30px;
+        }
+
+        .booking-form input, .booking-form button {
+            padding: 12px;
+            border: 1px solid var(--semleges-szurke);
+            border-radius: 4px;
+            font-size: 1em;
+        }
+
+        .booking-form input {
+            flex-grow: 1;
+        }
+
+        .btn-primary {
+            background-color: var(--akcentus-arany);
+            color: var(--alapszin);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #A37E28; /* Sötétebb arany */
+        }
+
+        /* Tartalom szekciók */
+        .section {
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: var(--alapszin);
+        }
+
+        .services-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background-color: #FFFFFF;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            flex: 1;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card h3 {
+            color: var(--akcentus-kek);
+            margin: 15px 0;
+        }
+
+        /* Rólunk szekció */
+        .about-us {
+            background-color: var(--alapszin);
+            color: var(--semleges-feher);
+        }
+
+        .about-us h2 {
+            color: var(--akcentus-arany);
+        }
+
+        .about-us p {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        /* Lépések / Folyamat */
+        .steps-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+        }
+
+        .step {
+            text-align: center;
+            width: 30%;
+        }
+
+        .step-icon {
+            background-color: var(--akcentus-kek);
+            color: var(--semleges-feher);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        /* Lábléc */
+        .footer {
+            background-color: var(--alapszin);
+            color: var(--semleges-szurke);
+            padding: 40px 5%;
+            text-align: center;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">AERIS</div>
+        <nav class="nav">
+            <a href="#foglalas">Foglalás</a>
+            <a href="#szolgaltatasok">Szolgáltatások</a>
+            <a href="#flotta">Flotta</a>
+            <a href="#rolunk">Rólunk</a>
+            <a href="#kapcsolat">Kapcsolat</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="foglalas">
+        <h1>Kapcsolódás a világhoz. Elegánsan.</h1>
+        <p>Diszkrét, professzionális és megbízható személyszállítás a világ vezető üzletemberei számára.</p>
+        
+        <div class="booking-form">
+            <input type="text" placeholder="Honnan (pl. BUD Repülőtér)" required>
+            <input type="text" placeholder="Hová (pl. Bécs, Hilton)" required>
+            <input type="date" required>
+            <button class="btn-primary">Ár Kalkuláció</button>
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="section" id="szolgaltatasok">
+        <h2>Kiemelt Szolgáltatásaink 💼</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Földi Szállítás</h3>
+                <p>Sofőrszolgálat prémium járművekkel belföldön és nemzetközi viszonylatban.</p>
+            </div>
+            <div class="service-card">
+                <h3>Repülőtéri VIP</h3>
+                <p>Meet & Greet, Fast Track és privát terminál hozzáférés a zökkenőmentes utazásért.</p>
+            </div>
+            <div class="service-card">
+                <h3>Csoportos Logisztika</h3>
+                <p>Konferenciák és céges események teljes körű személyszállítási támogatása.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="section about-us" id="rolunk">
+        <h2>Miért minket válasszon? 🌍</h2>
+        <p>Több, mint egy fuvarozó cég. Mi egy globális partnerek vagyunk, akik **diszkrét, professzionális és megbízható** személyszállítási megoldásokat nyújtanak a világ vezető üzletemberei és cégei számára.</p>
+        <br>
+        <p>Prémium flottánk és 24/7 elérhető globális hálózatunk garantálja, hogy Ön stresszmentesen, pontosan és a legnagyobb eleganciával érkezzen meg úti céljához. Válasszon minket – utazzon **First Class élménnyel**, bárhol a világon.</p>
+    </section>
+
+    <hr>
+
+    <section class="section" id="flotta">
+        <h2>Flotta és Minőség 🚘</h2>
+        <p>A legmagasabb elvárásoknak is megfelelő, kifogástalanul karbantartott, modern járművek.</p>
+        <div class="steps-container">
+            <div class="step">
+                <span class="step-icon">S</span>
+                <h3>Business Class</h3>
+                <p>Pl. Mercedes E-osztály. Kényelem és funkcionalitás.</p>
+            </div>
+            <div class="step">
+                <span class="step-icon">L</span>
+                <h3>First Class</h3>
+                <p>Pl. Mercedes S-osztály, BMW 7-es sorozat. Maximális luxus.</p>
+            </div>
+            <div class="step">
+                <span class="step-icon">G</span>
+                <h3>Group Transzfer</h3>
+                <p>Prémium Van-ek és minibuszok csoportos utazásokhoz.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="section" id="kapcsolat">
+        <h2>Kapcsolat és 24/7 Ügyfélszolgálat 📞</h2>
+        <p>Hívjon minket bármikor, a nap 24 órájában, a hét minden napján.</p>
+        <p style="font-size: 1.5em; font-weight: 600; color: var(--akcentus-arany); margin: 15px 0;">+36 1 555 1234</p>
+        <p>vagy írjon: info@aeristransfers.hu</p>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 Aeris Global Transfers. Minden jog fenntartva.</p>
+        <p>Adatvédelem | Általános Szerződési Feltételek</p>
+    </footer>
+
+    <script>
+        // Példa: Sima görgetés a navigációs linkekhez
+        document.querySelectorAll('.nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Példa: Foglalási gomb funkció (itt csak figyelmeztetés jelenik meg)
+        document.querySelector('.booking-form button').addEventListener('click', function() {
+            alert('A foglalási folyamat elindult: Jármű kiválasztása, Extrák, Fizetés (Lépés 2/3).');
+        });
+    </script>
+
+</body>
+</html>
